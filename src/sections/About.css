@@ -84,7 +84,6 @@
   --hairline-hi: var(--ink);
   --hairline-edge: var(--ink-3);
   --hairline-mid: color-mix(in srgb, var(--ink-3) 68%, var(--card));
-  container-type: size;
   position: relative;
   width: 100%;
   aspect-ratio: 1.4;
@@ -92,25 +91,6 @@
   overflow: clip;
   margin-top: auto;
 }
-
-/* Fit the artwork's full range of motion inside the panel. The stage keeps
-   Hairline's 400 × 320 coordinates so pointer positions still hit the drawing. */
-.skill-figure [data-hairline] {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(calc(40000cqw / var(--art-width)), calc(40000cqh / var(--art-height)));
-  translate: calc(-0.25% * var(--center-x)) calc(-0.3125% * var(--center-y));
-}
-
-.skill-figure [data-hairline="exploded"] { --center-x: 180; --center-y: 208; --art-width: 248; --art-height: 184; }
-.skill-figure [data-hairline="rebuild"]  { --center-x: 200; --center-y: 160; --art-width: 384; --art-height: 212; }
-.skill-figure [data-hairline="drawer"]   { --center-x: 183; --center-y: 166; --art-width: 224; --art-height: 272; }
-.skill-figure [data-hairline="cabinet"]  { --center-x: 205; --center-y: 165; --art-width: 190; --art-height: 283; }
-.skill-figure [data-hairline="phone"]    { --center-x: 199; --center-y: 167; --art-width: 230; --art-height: 246; }
-.skill-figure [data-hairline="vault"]    { --center-x: 205; --center-y: 166; --art-width: 188; --art-height: 270; }
-.skill-figure [data-hairline="relay"]    { --center-x: 200; --center-y: 183; --art-width: 386; --art-height: 210; }
-.skill-figure [data-hairline="plot"]     { --center-x: 200; --center-y: 166; --art-width: 243; --art-height: 233; }
 
 @media (min-width: 48rem) {
   .skills-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { FiArrowRight, FiPause, FiPlay } from 'react-icons/fi'
 import { skillAreas } from '@/data/stack'
+import { BrandStripes } from '@/components/BrandStripes'
 import TechnologyMark from '@/components/TechnologyMark'
 import './About.css'
 
@@ -68,8 +69,9 @@ export default function About() {
   }
 
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-card py-16 md:py-24">
-      <div id="studies" className="mx-auto max-w-6xl scroll-mt-24 px-5 md:px-8">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-card py-16 md:py-24">
+      <BrandStripes className="pointer-events-none mask-[linear-gradient(to_bottom,black_0%,black_60%,transparent_100%)]" />
+      <div id="studies" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 md:px-8">
         <p className="font-mono text-xs tracking-wide text-ink-2">About me</p>
         <div className="mt-4 grid items-end gap-4 md:grid-cols-2 md:gap-0">
           <h2 id="about-title" className="max-w-[13ch] font-display text-[clamp(2.65rem,5.2vw,4.6rem)] leading-[1.01] font-bold tracking-[-0.06em]">

@@ -1,0 +1,28 @@
+.systems-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--hairline-edge);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.systems-drawing :is(path, rect, circle, ellipse) { vector-effect: non-scaling-stroke; }
+.systems-face { fill: var(--hairline-plate); }
+.systems-side { fill: color-mix(in srgb, var(--hairline-edge) 7%, var(--hairline-plate)); }
+.systems-fine, .systems-wire, .systems-return { stroke: var(--hairline-mid); }
+.systems-return { stroke-dasharray: 3 4; }
+.systems-signal, .systems-check { stroke: var(--color-brand-500); stroke-width: 1.7; }
+.systems-scan-band { fill: var(--color-brand-500); fill-opacity: .12; stroke: none; }
+.systems-ink { fill: var(--hairline-edge); stroke: none; }
+.systems-light { fill: var(--color-brand-500); stroke: none; }
+.systems-drawing text {
+  fill: var(--ink-2);
+  stroke: none;
+  font: 500 12px var(--font-mono);
+}
+.systems-labels { text-anchor: middle; }

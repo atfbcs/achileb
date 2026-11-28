@@ -81,12 +81,12 @@ export default function ProjectCard({ project }: { project: Project }) {
         </Suspense>
       </div>
 
-      <div className="relative grid gap-2 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div className="relative grid gap-2 min-[72rem]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <a
           href={project.url ?? '#'}
           target={project.url ? '_blank' : undefined}
           rel="noreferrer"
-          className="relative grid aspect-video w-full min-w-0 self-center place-items-center overflow-hidden rounded-[14px] bg-card-inner ring-1 ring-inset ring-rail"
+          className="relative grid aspect-video w-full min-w-0 self-start place-items-center overflow-hidden rounded-[14px] bg-card-inner ring-1 ring-inset ring-rail"
         >
           {project.image ? (
             <img
@@ -110,8 +110,8 @@ export default function ProjectCard({ project }: { project: Project }) {
           )}
         </a>
 
-        <div className="ts-card-inner min-w-0 p-5 sm:p-7 md:p-8 lg:p-9 flex flex-col">
-          <div className="flex items-baseline gap-3 mb-4 text-[13px]">
+        <div className="ts-card-inner min-w-0 p-5 sm:p-7 md:p-8 min-[72rem]:p-5 flex flex-col">
+          <div className="flex items-baseline gap-3 mb-4 min-[72rem]:mb-2 text-[13px]">
             <span className="font-display font-bold tabular-nums text-ink text-[15px]">
               {project.year}
             </span>
@@ -119,13 +119,13 @@ export default function ProjectCard({ project }: { project: Project }) {
             <span className="text-ink-2">{project.role}</span>
           </div>
 
-          <h3 className="font-display text-[1.75rem] md:text-[2rem] font-bold leading-[1.05] mb-3">
+          <h3 className="font-display text-[1.75rem] md:text-[2rem] font-bold leading-[1.05] mb-3 min-[72rem]:mb-1">
             {project.name}
           </h3>
-          <p className="text-[15px] text-ink-2 leading-relaxed mb-4">{project.tagline}</p>
-          <p className="text-[14px] text-ink-3 leading-relaxed mb-6">{project.description}</p>
+          <p className="text-[15px] text-ink-2 leading-relaxed mb-4 min-[72rem]:mb-2">{project.tagline}</p>
+          <p className="text-[14px] text-ink-3 leading-relaxed mb-6 min-[72rem]:mb-3 min-[72rem]:leading-normal">{project.description}</p>
 
-          <div className="mt-auto flex flex-wrap gap-1.5 mb-5">
+          <div className="mt-auto flex flex-wrap gap-1.5 mb-5 min-[72rem]:mb-3">
             {project.stack.map((s) => (
               <span
                 key={s}

@@ -84,9 +84,11 @@ export default function Footer() {
                     className={linkBase}
                   >
                     {p.favicon && (
-                      <span className={`grid size-4 shrink-0 place-items-center overflow-hidden rounded-sm ${p.slug === 'sidestream' ? 'bg-[#131519] p-0.5' : 'bg-white'}`}>
-                        <img src={p.favicon} alt="" className="h-full w-full object-contain" />
-                      </span>
+                      <img
+                        src={p.favicon}
+                        alt=""
+                        className={`size-4 shrink-0 object-contain ${p.slug === 'sidestream' ? 'invert [[data-theme=dark]_&]:invert-0' : 'rounded-sm bg-white'}`}
+                      />
                     )}
                     {p.name}
                   </a>
