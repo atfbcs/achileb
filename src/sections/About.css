@@ -1,0 +1,141 @@
+.skills-split {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.45rem;
+  padding-block: 0.75rem;
+}
+
+.skill-tab {
+  display: flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.4rem;
+  color: var(--ink-2);
+  font-size: 0.87rem;
+  line-height: 1.3;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms, color 160ms;
+}
+
+.skill-tab svg {
+  flex-shrink: 0;
+  width: 1em;
+  opacity: 0;
+}
+
+.skill-tab:hover { background: var(--surface); color: var(--ink); }
+.skill-tab[aria-selected="true"] { background: var(--card-inner); color: var(--ink); }
+.skill-tab[aria-selected="true"] svg { color: var(--color-brand-600); opacity: 1; }
+
+.skill-detail {
+  position: relative;
+  min-width: 0;
+  padding: 1.5rem 0 0.75rem;
+  border-top: 1px solid var(--rail-strong);
+}
+
+.skill-content:not([hidden]) { display: flex; flex-direction: column; height: 100%; }
+.skill-content h3 {
+  max-width: calc(100% - 2.8rem);
+  font: 650 clamp(1.35rem, 2.5vw, 2rem)/1.18 var(--font-display);
+  letter-spacing: -0.045em;
+}
+
+.skill-description { margin-top: 0.75rem; color: var(--ink-2); font-size: 0.94rem; line-height: 1.6; }
+.skill-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1.15rem 0.4rem;
+  gap: 0.8rem 0.75rem;
+}
+.skill-tools li { display: flex; align-items: center; gap: 0.52rem; font-size: 0.85rem; line-height: 1.3; font-weight: 500; }
+.skill-tools.skill-tools-detailed { grid-template-columns: 1fr; gap: 0.85rem; }
+.skill-tools-detailed li { align-items: flex-start; }
+.skill-tools-detailed small { display: block; margin-top: 0.2rem; color: var(--ink-2); font-size: 0.8rem; line-height: 1.45; font-weight: 400; }
+.skill-mark { flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; object-fit: contain; }
+[data-theme="dark"] .tech-logo:is([src$="nextjs.svg"], [src$="vercel.svg"], [src$="aws.png"]) {
+  padding: 0.1rem; border-radius: 0.2rem; background: white;
+}
+.skills-playback {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 1.15rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.skills-playback svg { width: 1rem; height: 1rem; }
+.skills-playback:hover { color: var(--ink); background: var(--card-inner); border-radius: 50%; }
+.skill-figure {
+  --hairline-plate: var(--card);
+  --hairline-hi: var(--ink);
+  --hairline-edge: var(--ink-3);
+  --hairline-mid: color-mix(in srgb, var(--ink-3) 68%, var(--card));
+  container-type: size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4;
+  max-height: 24rem;
+  overflow: clip;
+  margin-top: auto;
+}
+
+/* Fit the artwork's full range of motion inside the panel. The stage keeps
+   Hairline's 400 × 320 coordinates so pointer positions still hit the drawing. */
+.skill-figure [data-hairline] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(calc(40000cqw / var(--art-width)), calc(40000cqh / var(--art-height)));
+  translate: calc(-0.25% * var(--center-x)) calc(-0.3125% * var(--center-y));
+}
+
+.skill-figure [data-hairline="exploded"] { --center-x: 180; --center-y: 208; --art-width: 248; --art-height: 184; }
+.skill-figure [data-hairline="rebuild"]  { --center-x: 200; --center-y: 160; --art-width: 384; --art-height: 212; }
+.skill-figure [data-hairline="drawer"]   { --center-x: 183; --center-y: 166; --art-width: 224; --art-height: 272; }
+.skill-figure [data-hairline="cabinet"]  { --center-x: 205; --center-y: 165; --art-width: 190; --art-height: 283; }
+.skill-figure [data-hairline="phone"]    { --center-x: 199; --center-y: 167; --art-width: 230; --art-height: 246; }
+.skill-figure [data-hairline="vault"]    { --center-x: 205; --center-y: 166; --art-width: 188; --art-height: 270; }
+.skill-figure [data-hairline="relay"]    { --center-x: 200; --center-y: 183; --art-width: 386; --art-height: 210; }
+.skill-figure [data-hairline="plot"]     { --center-x: 200; --center-y: 166; --art-width: 243; --art-height: 233; }
+
+@media (min-width: 48rem) {
+  .skills-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-list {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(3.25rem, 1fr);
+    padding: 1.5rem 2.25rem 1.5rem 0;
+    gap: 0.15rem;
+  }
+  .skill-tab { padding: 0.7rem 1rem; min-height: 3.25rem; font-size: 1rem; }
+  .skill-detail { border-top: 0; border-left: 1px solid var(--rail-strong); padding: 1.75rem 0 0.5rem 2.25rem; }
+  .skills-playback { top: 1.4rem; }
+}
+
+@media (min-width: 64rem) {
+  .skills-list { padding-right: 3rem; }
+  .skill-detail { padding-left: 3rem; }
+  .skill-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-content:not([hidden]) { animation: skill-enter 220ms ease-out; }
+}
+
+@keyframes skill-enter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}

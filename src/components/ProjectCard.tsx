@@ -37,10 +37,8 @@ function GooglePlayLogo({ size = 16 }: { size?: number }) {
 }
 
 const cornerColor: Record<string, string> = {
-  trapspotter: '#ef4444', // red
   leopol: '#737373', // neutral gray (black & white brand)
   ticketbalie: '#3b82f6', // blue
-  openmail: '#475569', // dark gray
   investeren: '#22c55e', // green
 }
 
@@ -83,18 +81,20 @@ export default function ProjectCard({ project }: { project: Project }) {
         </Suspense>
       </div>
 
-      <div className="relative grid lg:grid-cols-2 gap-2 items-stretch">
+      <div className="relative grid gap-2 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <a
           href={project.url ?? '#'}
           target={project.url ? '_blank' : undefined}
           rel="noreferrer"
-          className="group/img relative overflow-hidden rounded-[14px] border border-rail bg-card-inner aspect-16/10 lg:aspect-auto"
+          className="relative grid aspect-video w-full min-w-0 self-center place-items-center overflow-hidden rounded-[14px] bg-card-inner ring-1 ring-inset ring-rail"
         >
           {project.image ? (
             <img
               src={project.image}
               alt={project.name}
-              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover/img:scale-[1.03]"
+              width={1600}
+              height={900}
+              className="block h-auto w-full object-contain"
             />
           ) : (
             <div
@@ -110,7 +110,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           )}
         </a>
 
-        <div className="ts-card-inner p-7 md:p-8 lg:p-9 flex flex-col">
+        <div className="ts-card-inner min-w-0 p-5 sm:p-7 md:p-8 lg:p-9 flex flex-col">
           <div className="flex items-baseline gap-3 mb-4 text-[13px]">
             <span className="font-display font-bold tabular-nums text-ink text-[15px]">
               {project.year}
@@ -137,7 +137,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           </div>
 
           {/* Mobile: full "Visit {name}" with store badges on their own row below */}
-          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-stretch">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-stretch">
             {project.url && (
               hasStore ? (
                 <a
@@ -163,7 +163,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               )
             )}
             {hasStore && (
-              <div className="flex items-stretch gap-2 flex-nowrap">
+              <div className="flex flex-wrap items-stretch gap-2">
                 {project.appStore && (
                   <a
                     href={project.appStore}

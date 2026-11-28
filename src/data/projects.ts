@@ -12,35 +12,18 @@ export type Project = {
   accent?: string
   appStore?: string
   playStore?: string
-  nda?: boolean
 }
 
 export const liveProjects: Project[] = [
   {
-    slug: 'trapspotter',
-    name: 'Trapspotter',
-    tagline: 'Your smart copilot for a safe & carefree drive',
-    description:
-      'Community-powered driving app — avoid traffic, prevent unexpected fines, and drive safer with real-time alerts across Belgium, the Netherlands, France, Germany and Luxembourg. 40K+ active users, 4.2M+ alerts processed. iOS / Android / web.',
-    year: '2025',
-    role: 'Chief Engineer',
-    stack: ['React', 'Capacitor', 'Supabase', 'MapLibre', 'RevenueCat'],
-    url: 'https://trapspotter.com',
-    image: '/assets/screenshots/trapspotter.jpg',
-    favicon: '/assets/favicons/trapspotter.png',
-    accent: '#ff3d00',
-    appStore: 'https://apps.apple.com/be/app/trapspotter/id6763530472',
-    playStore: 'https://play.google.com/store/apps/details?id=com.trapspotter.app',
-  },
-  {
     slug: 'leopol',
     name: 'Leopol',
-    tagline: 'Know what’s coming, long before you get there',
+    tagline: 'Navigation and live road alerts',
     description:
-      'The new Trapspotter — calm, timely warnings for speed cameras, average-speed zones, mobile checks and road hazards in five countries. Free to use, Pro at €4.95/month. Site in NL / FR / EN.',
+      'Drivers get route guidance and warnings about traffic, speed cameras and road hazards. Along the way they can find parking and compare charging stations by price and availability.',
     year: '2026',
     role: 'Chief Engineer',
-    stack: ['Next.js 16', 'React 19', 'Tailwind 4', 'Capacitor', 'Supabase'],
+    stack: ['React', 'Next.js', 'Capacitor', 'MapLibre GL JS', 'Supabase', 'RevenueCat'],
     url: 'https://leopol.ai',
     image: '/assets/screenshots/leopol.jpg',
     favicon: '/assets/favicons/leopol.png',
@@ -52,40 +35,26 @@ export const liveProjects: Project[] = [
   {
     slug: 'ticketbalie',
     name: 'Ticketbalie',
-    tagline: 'Sell tickets. Without the hassle.',
+    tagline: 'Event ticketing and check-in',
     description:
-      'Ticketing platform for organisers in Belgium and the Netherlands — set up an event in minutes, get paid directly and scan at the door. Organiser dashboard with design editor, email campaigns, inbox, finances and webshop.',
+      'Organisers sell tickets on their own branded event page, receive payouts through Stripe and scan tickets at the door with a phone. Fans can resell tickets through the built-in marketplace.',
     year: '2025',
     role: 'Co-founder · Chief Engineer',
-    stack: ['React', 'Vite', 'Supabase', 'Stripe Connect', 'Mapbox'],
+    stack: ['React', 'Vite', 'Supabase', 'Stripe Connect', 'Capacitor'],
     url: 'https://ticketbalie.com',
     image: '/assets/screenshots/ticketbalie.jpg',
     favicon: '/assets/favicons/ticketbalie.png',
     accent: '#10b981',
   },
   {
-    slug: 'openmail',
-    name: 'OpenMail',
-    tagline: 'Your mail. Your servers. Your rules.',
-    description:
-      'Open-source (MIT) email you host yourself — a real inbox and newsletter sender on your own Supabase and Resend. Threading, folders, search, attachments, audiences, campaigns and an optional AI compose helper.',
-    year: '2025',
-    role: 'Co-founder · Chief Engineer',
-    stack: ['React 19', 'Supabase', 'Resend', 'Tiptap'],
-    url: 'https://openmails.dev',
-    image: '/assets/screenshots/openmail.jpg',
-    favicon: '/assets/favicons/openmail-circle.svg',
-    accent: '#8b5cf6',
-  },
-  {
     slug: 'investeren',
-    name: 'Investeren.org',
-    tagline: 'Smart investing starts here',
+    name: 'Investeren',
+    tagline: 'Portfolio tracking for Belgian investors',
     description:
-      'Track stocks, crypto, ETFs, forex — 9 asset classes with real-time market data, portfolio tracking, AI insights and community-powered news.',
+      'Track stocks, ETFs and crypto in one portfolio, follow prices and set alerts. Tax calculators estimate Belgian investment taxes, and an AI assistant answers questions about markets and holdings.',
     year: '2025',
     role: 'Co-founder · Chief Engineer',
-    stack: ['Next.js 15', 'Supabase', 'Recharts', 'Lightweight Charts'],
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Lightweight Charts', 'Capacitor'],
     url: 'https://investeren.org',
     image: '/assets/screenshots/investeren.jpg',
     favicon: '/assets/favicons/investeren.png',
@@ -94,91 +63,15 @@ export const liveProjects: Project[] = [
   {
     slug: 'sidestream',
     name: 'Sidestream',
-    tagline: 'A product studio in Ghent — software that keeps running',
+    tagline: 'Custom software, AI and security',
     description:
-      'We design, build and run software, automation and AI — for our own products and for our clients. One team, from the first call to the support afterwards.',
+      'A studio that builds and maintains apps, automates internal workflows and tests software for security issues. It also runs AI models on its own hardware for teams working with private data.',
     year: '2025',
-    role: 'Co-founder · Chief Engineer',
-    stack: ['Various'],
+    role: 'Chief Engineer',
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase', 'Framer Motion'],
     url: 'https://sidestream.be',
     image: '/assets/screenshots/sidestream.jpg',
-    favicon: '/assets/favicons/sidestream.png',
+    favicon: '/assets/favicons/sidestream-white.png',
     accent: '#06b6d4',
-  },
-]
-
-export const caseStudies: Project[] = [
-  {
-    slug: 'nurbanspace',
-    name: 'Nurban Space',
-    tagline: 'Space-saving, modular furniture',
-    description:
-      'Ground-up rebuild of the Webflow site on a new design system — 95 statically prerendered routes, a filterable catalogue and 46 product pages, plus an interactive 3D configurator for materials, colours and dimensions.',
-    year: '2026',
-    role: 'Chief Engineer',
-    stack: ['Next.js 16', 'Tailwind 4', 'Three.js'],
-    url: 'https://nurbanspace.com',
-    accent: '#06b6d4',
-  },
-  {
-    slug: 'compactsolutions',
-    name: 'Compact Solutions',
-    tagline: 'The future of space saving',
-    description:
-      'Site and dealer portal for a Belgian manufacturer of wall beds, space-saving furniture and kitchens — dealer sign-up with approval flow, orders and a gated downloads library.',
-    year: '2026',
-    role: 'Chief Engineer',
-    stack: ['Next.js 16', 'Supabase', 'R3F'],
-    url: 'https://compactsolutions.be',
-    accent: '#10b981',
-  },
-  {
-    slug: 'houseoftalents',
-    name: 'House of Talents',
-    tagline: 'AI-powered content & social media automation',
-    description:
-      'Generate, curate and schedule social content across platforms from a single dashboard. AI cuts production time; the feed stays consistently active.',
-    year: '2025',
-    role: 'Chief Engineer',
-    stack: ['React 18', 'Vite', 'Supabase', 'Three.js', 'Radix UI'],
-    url: 'https://houseoftalents.be',
-    accent: '#a855f7',
-  },
-  {
-    slug: 'wintercircus',
-    name: 'Wintercircus',
-    tagline: 'Innovation, events, food & community · Ghent',
-    description:
-      'Work for the iconic Ghent venue — including identity and site for Bar Bassie and Tribune, the bar and restaurant inside the Wintercircus.',
-    year: '2026',
-    role: 'Chief Engineer',
-    stack: ['Next.js', 'Sanity'],
-    url: 'https://wintercircus.be',
-    accent: '#dc2626',
-  },
-  {
-    slug: 'touzani',
-    name: 'FC Touzani',
-    tagline: 'One upload, every channel',
-    description:
-      'Publishing studio for Soufiane Touzani’s YouTube network — upload a video once, fan it out to every connected channel and track each upload from queued to live, with one-click retry.',
-    year: '2026',
-    role: 'Chief Engineer',
-    stack: ['React Router 7', 'Supabase', 'Tailwind 4'],
-    url: 'https://touzanifc.com',
-    accent: '#0d9488',
-  },
-  {
-    // client name withheld under NDA — keep it out of this file
-    slug: 'nda-influencer',
-    name: 'Confidential client',
-    tagline: 'Influencer collaborations, from proposal to performance',
-    description:
-      'Workspace for the full creator-partnership lifecycle — proposal, negotiation, contract & e-signature, payment, content and performance — paired with paid-media analytics and AI-assisted email.',
-    year: '2026',
-    role: 'Chief Engineer',
-    stack: ['React 19', 'Supabase', 'TanStack Query'],
-    nda: true,
-    accent: '#f97316',
   },
 ]

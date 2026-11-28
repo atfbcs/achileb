@@ -3,15 +3,13 @@ import path from 'node:path'
 import { load } from 'cheerio'
 
 const all = [
-  { slug: 'trapspotter', url: 'https://trapspotter.com' },
   { slug: 'leopol', url: 'https://leopol.ai' },
   { slug: 'ticketbalie', url: 'https://ticketbalie.com' },
-  { slug: 'openmail', url: 'https://openmails.dev' },
   { slug: 'investeren', url: 'https://investeren.org' },
   { slug: 'sidestream', url: 'https://sidestream.be' },
 ]
 
-// `node scripts/fetch-favicons.mjs openmail` fetches only those
+// `node scripts/fetch-favicons.mjs leopol` fetches only those
 const only = process.argv.slice(2)
 const sites = only.length ? all.filter((s) => only.includes(s.slug)) : all
 

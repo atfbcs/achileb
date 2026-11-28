@@ -5,7 +5,6 @@ import {
   GithubIcon,
   NewTwitterIcon,
   LinkedinIcon,
-  ArrowUp02Icon,
 } from '@hugeicons/core-free-icons'
 import { Wordmark } from '@/components/Logo'
 import { useTheme } from '@/lib/theme'
@@ -21,13 +20,6 @@ const social = [
   { icon: NewTwitterIcon, label: 'X / Twitter', href: 'https://x.com/achileb' },
   { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/in/achilebatier/' },
 ]
-
-const colophon = [
-  ['Built with', 'React 19 · Vite · Tailwind v4'],
-  ['Motion', 'Framer Motion'],
-  ['Hosted on', 'Vercel'],
-  ['Last updated', new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })],
-] as const
 
 const sectionLabel =
   'mb-4 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3'
@@ -72,13 +64,13 @@ export default function Footer() {
               I ship web products end&nbsp;to&nbsp;end.
             </p>
             <p className="mt-2 text-[14px] text-ink-3">
-              Chief Engineer · founder · based in Ghent, Belgium.
+              Achile Batier · Product engineer
             </p>
           </div>
         </div>
 
         {/* Middle — columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 py-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-12 py-12">
           {/* Products */}
           <div>
             <p className={sectionLabel}>Live products</p>
@@ -92,7 +84,7 @@ export default function Footer() {
                     className={linkBase}
                   >
                     {p.favicon && (
-                      <span className="grid h-4 w-4 place-items-center overflow-hidden rounded-sm bg-white">
+                      <span className={`grid size-4 shrink-0 place-items-center overflow-hidden rounded-sm ${p.slug === 'sidestream' ? 'bg-[#131519] p-0.5' : 'bg-white'}`}>
                         <img src={p.favicon} alt="" className="h-full w-full object-contain" />
                       </span>
                     )}
@@ -108,7 +100,7 @@ export default function Footer() {
             <p className={sectionLabel}>Sitemap</p>
             <ul className="space-y-2.5">
               <li><a className={linkBase} href="#work">Work</a></li>
-              <li><a className={linkBase} href="#studies">Case studies</a></li>
+              <li><a className={linkBase} href="#about">About me</a></li>
               <li><a className={linkBase} href="#contact">Contact</a></li>
             </ul>
           </div>
@@ -134,37 +126,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Colophon */}
-          <div>
-            <p className={sectionLabel}>Colophon</p>
-            <ul className="space-y-2.5">
-              {colophon.map(([k, v]) => (
-                <li key={k} className="text-[13px] leading-snug">
-                  <span className="block text-ink-3">{k}</span>
-                  <span className="text-ink-2">{v}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col gap-3 pt-8 border-t border-rail md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
-            <span>© {new Date().getFullYear()} Achile B.</span>
-            <span className="text-ink-4">·</span>
-            <span>All rights reserved</span>
-          </div>
-          <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
-            <span>Ghent · BE · 51.05°N</span>
-            <a
-              href="#top"
-              className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-            >
-              Back to top
-              <HugeiconsIcon icon={ArrowUp02Icon} size={12} strokeWidth={2} />
-            </a>
-          </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-rail pt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
+          <span>© {new Date().getFullYear()} Achile B.</span>
+          <span aria-hidden="true" className="text-ink-4">·</span>
+          <span>All rights reserved</span>
         </div>
       </div>
     </footer>

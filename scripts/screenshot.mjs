@@ -3,15 +3,13 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 
 const all = [
-  { name: 'trapspotter', url: 'https://trapspotter.com' },
-  { name: 'leopol', url: 'https://leopol.ai' },
-  { name: 'ticketbalie', url: 'https://ticketbalie.com' },
-  { name: 'openmail', url: 'https://openmails.dev' },
+  { name: 'leopol', url: 'https://leopol.ai', declineCookies: 'Weigeren' },
+  { name: 'ticketbalie', url: 'https://ticketbalie.com', declineCookies: 'Alleen noodzakelijke' },
   { name: 'investeren', url: 'https://investeren.org' },
   { name: 'sidestream', url: 'https://sidestream.be' },
 ]
 
-// `node scripts/screenshot.mjs trapspotter leopol` shoots only those
+// `node scripts/screenshot.mjs leopol ticketbalie` shoots only those
 const only = process.argv.slice(2)
 const sites = only.length ? all.filter((s) => only.includes(s.name)) : all
 
@@ -66,17 +64,32 @@ for (const site of sites) {
   await page.setUserAgent(
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
   )
-  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 })
+  await page.setViewport({ width: 1600, height: 900, deviceScaleFactor: 2 })
   try {
-    await page.goto(site.url, { waitUntil: 'networkidle2', timeout: 60000 })
+    const response = await page.goto(site.url, { waitUntil: 'networkidle2', timeout: 60000 })
+    if (!response?.ok()) throw new Error(`Homepage returned HTTP ${response?.status()}`)
     // small settle delay for animations / late-mounting banners
     await new Promise((r) => setTimeout(r, 2500))
+    if (site.declineCookies) {
+      const selector = `::-p-aria(${site.declineCookies}[role="button"])`
+      const decline = await page.waitForSelector(selector, { visible: true, timeout: 5000 })
+        .catch((err) => {
+          if (err.name !== 'TimeoutError') throw err
+          return null
+        })
+      if (decline) {
+        await decline.click()
+        await page.waitForSelector(selector, { hidden: true, timeout: 5000 })
+      }
+    }
     await hideCookieBanners(page)
+    await page.evaluate(() => document.fonts.ready)
     await new Promise((r) => setTimeout(r, 500))
     const file = path.join(outDir, `${site.name}.jpg`)
     await page.screenshot({ path: file, type: 'jpeg', quality: 85 })
     console.log(`  ✓ ${file}`)
   } catch (err) {
+    process.exitCode = 1
     console.log(`  ✗ ${site.name}: ${err.message}`)
   } finally {
     await page.close()

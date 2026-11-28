@@ -17,7 +17,7 @@ export const NAV_OFFSET = '4.5rem'
 
 const links = [
   { label: 'Work', href: '#work' },
-  { label: 'Studies', href: '#studies' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -34,8 +34,13 @@ export default function Nav() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false) }
+    desktop.addEventListener('change', closeOnDesktop)
+    document.body.style.overflow = 'hidden'
     return () => {
+      desktop.removeEventListener('change', closeOnDesktop)
       document.body.style.overflow = ''
     }
   }, [open])
@@ -135,7 +140,7 @@ export default function Nav() {
             className="absolute inset-0 bg-canvas/60 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute inset-x-3 top-19 ts-card p-2 animate-fade-up">
+          <div className="absolute inset-x-3 top-19 max-h-[calc(100dvh-5.5rem)] overflow-y-auto ts-card p-2 animate-fade-up">
             <div className="ts-card-inner p-2">
               <ul className="space-y-0.5">
                 {links.map((l) => (

@@ -18,16 +18,14 @@ await page.goto('http://localhost:5173/', { waitUntil: 'networkidle2', timeout: 
 await page.evaluateHandle('document.fonts.ready')
 await new Promise((r) => setTimeout(r, 1500))
 
-// scroll to first work card to find Visit Trapspotter btn
+// scroll to the first product card
 await page.evaluate(() => document.querySelector('#work')?.scrollIntoView({ behavior: 'instant', block: 'start' }))
 await new Promise((r) => setTimeout(r, 1500))
 
 // find the Visit button
-const visitBtn = await page.evaluateHandle(() => {
-  return [...document.querySelectorAll('a')].find((a) => a.textContent.includes('Visit Trapspotter'))
-})
+const visitBtn = await page.$('#work article .ts-btn-secondary')
 if (visitBtn) {
-  const box = await visitBtn.asElement().boundingBox()
+  const box = await visitBtn.boundingBox()
   if (box) {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await new Promise((r) => setTimeout(r, 600))

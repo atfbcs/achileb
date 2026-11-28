@@ -1,5 +1,4 @@
-/* eslint-disable react/no-unknown-property */
-import { useRef, useEffect, forwardRef } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { EffectComposer, wrapEffect } from '@react-three/postprocessing'
 import { Effect } from 'postprocessing'
@@ -164,14 +163,7 @@ class RetroEffectImpl extends Effect {
   }
 }
 
-const RetroEffect = forwardRef<RetroEffectImpl, { colorNum: number; pixelSize: number }>(
-  (props, ref) => {
-    const { colorNum, pixelSize } = props
-    const WrappedRetroEffect = wrapEffect(RetroEffectImpl)
-    return <WrappedRetroEffect ref={ref} colorNum={colorNum} pixelSize={pixelSize} />
-  },
-)
-RetroEffect.displayName = 'RetroEffect'
+const RetroEffect = wrapEffect(RetroEffectImpl)
 
 interface WaveUniforms {
   [key: string]: THREE.Uniform<number | THREE.Vector2 | THREE.Color>
@@ -219,7 +211,8 @@ function DitheredWaves({
   const mouseRef = useRef(new THREE.Vector2())
   const { viewport, size, gl } = useThree()
 
-  const waveUniformsRef = useRef<WaveUniforms>({
+  const material = useRef<THREE.ShaderMaterial>(null)
+  const [initialUniforms] = useState<WaveUniforms>(() => ({
     time: new THREE.Uniform(0),
     resolution: new THREE.Uniform(new THREE.Vector2(0, 0)),
     waveSpeed: new THREE.Uniform(waveSpeed),
@@ -231,13 +224,14 @@ function DitheredWaves({
     enableMouseInteraction: new THREE.Uniform(enableMouseInteraction ? 1 : 0),
     mouseRadius: new THREE.Uniform(mouseRadius),
     rainbow: new THREE.Uniform(rainbow ? 1 : 0),
-  })
+  }))
 
   useEffect(() => {
     const dpr = gl.getPixelRatio()
     const newWidth = Math.floor(size.width * dpr)
     const newHeight = Math.floor(size.height * dpr)
-    const currentRes = waveUniformsRef.current.resolution.value
+    if (!material.current) return
+    const currentRes = material.current.uniforms.resolution.value
     if (currentRes.x !== newWidth || currentRes.y !== newHeight) {
       currentRes.set(newWidth, newHeight)
     }
@@ -246,7 +240,8 @@ function DitheredWaves({
   const prevColor = useRef([...waveColor])
   const prevColorLow = useRef([...waveColorLow])
   useFrame(({ clock }) => {
-    const u = waveUniformsRef.current
+    if (!material.current) return
+    const u = material.current.uniforms as WaveUniforms
     if (!disableAnimation) u.time.value = clock.getElapsedTime()
     if (u.waveSpeed.value !== waveSpeed) u.waveSpeed.value = waveSpeed
     if (u.waveFrequency.value !== waveFrequency) u.waveFrequency.value = waveFrequency
@@ -279,7 +274,8 @@ function DitheredWaves({
         <shaderMaterial
           vertexShader={waveVertexShader}
           fragmentShader={waveFragmentShader}
-          uniforms={waveUniformsRef.current}
+          ref={material}
+          uniforms={initialUniforms}
         />
       </mesh>
       <EffectComposer>
@@ -325,26 +321,45 @@ export default function Dither({
   mouseRadius = 1,
   rainbow = false,
 }: DitherProps) {
+  const host = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+  const [hasEntered, setHasEntered] = useState(false)
+
+  useEffect(() => {
+    if (!host.current) return
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting)
+      if (entry.isIntersecting) setHasEntered(true)
+    })
+    observer.observe(host.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <Canvas
-      className="h-full w-full"
-      camera={{ position: [0, 0, 6] }}
-      dpr={1}
-      gl={{ antialias: true, preserveDrawingBuffer: true }}
-    >
-      <DitheredWaves
-        waveSpeed={waveSpeed}
-        waveFrequency={waveFrequency}
-        waveAmplitude={waveAmplitude}
-        waveColor={waveColor}
-        waveColorLow={waveColorLow}
-        colorNum={colorNum}
-        pixelSize={pixelSize}
-        disableAnimation={disableAnimation}
-        enableMouseInteraction={enableMouseInteraction}
-        mouseRadius={mouseRadius}
-        rainbow={rainbow}
-      />
-    </Canvas>
+    <div ref={host} className="h-full w-full">
+      {hasEntered && (
+        <Canvas
+          frameloop={visible && !disableAnimation ? 'always' : 'demand'}
+          className="h-full w-full"
+          camera={{ position: [0, 0, 6] }}
+          dpr={1}
+          gl={{ antialias: true, preserveDrawingBuffer: true }}
+        >
+          <DitheredWaves
+            waveSpeed={waveSpeed}
+            waveFrequency={waveFrequency}
+            waveAmplitude={waveAmplitude}
+            waveColor={waveColor}
+            waveColorLow={waveColorLow}
+            colorNum={colorNum}
+            pixelSize={pixelSize}
+            disableAnimation={disableAnimation}
+            enableMouseInteraction={enableMouseInteraction}
+            mouseRadius={mouseRadius}
+            rainbow={rainbow}
+          />
+        </Canvas>
+      )}
+    </div>
   )
 }

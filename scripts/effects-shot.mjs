@@ -33,10 +33,10 @@ if (card) {
 }
 await page.screenshot({ path: '/tmp/eff-card-spotlight.jpg', type: 'jpeg', quality: 85 })
 
-// 2. studies section dot grid
-await page.evaluate(() => document.querySelector('#studies')?.scrollIntoView({ block: 'start', behavior: 'instant' }))
+// 2. about section
+await page.evaluate(() => document.querySelector('#about')?.scrollIntoView({ block: 'start', behavior: 'instant' }))
 await new Promise((r) => setTimeout(r, 1200))
-await page.screenshot({ path: '/tmp/eff-studies.jpg', type: 'jpeg', quality: 85 })
+await page.screenshot({ path: '/tmp/eff-about.jpg', type: 'jpeg', quality: 85 })
 
 // 3. footer with dither
 await page.evaluate(() => document.querySelector('footer')?.scrollIntoView({ block: 'end', behavior: 'instant' }))
