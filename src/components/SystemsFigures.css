@@ -13,11 +13,10 @@
 
 .systems-drawing :is(path, rect, circle, ellipse) { vector-effect: non-scaling-stroke; }
 .systems-face { fill: var(--hairline-plate); }
-.systems-screen { fill: var(--hairline-plate); stroke: none; }
+.systems-scrim { fill: var(--hairline-hi); stroke: none; }
 .systems-side { fill: color-mix(in srgb, var(--hairline-edge) 7%, var(--hairline-plate)); }
-.systems-fine, .systems-wire, .systems-return { stroke: var(--hairline-mid); }
-.systems-return { stroke-dasharray: 3 4; }
-.systems-signal, .systems-check { stroke: var(--color-brand-500); stroke-width: 1.7; }
+.systems-fine { stroke: var(--hairline-mid); }
+.systems-check { stroke: var(--color-brand-500); stroke-width: 1.7; }
 .systems-highlight { fill: var(--color-brand-500); fill-opacity: .12; stroke: none; }
 .systems-ink { fill: var(--hairline-edge); stroke: none; }
 .systems-light { fill: var(--color-brand-500); stroke: none; }
@@ -27,4 +26,7 @@
   font: 500 12px var(--font-mono);
 }
 .systems-drawing .systems-code, .systems-drawing .systems-code text { font-size: 11px; }
+.systems-drawing .systems-value { font: 600 16px var(--font-display); }
+.systems-drawing .systems-quote { font: 500 23px var(--font-display); }
+.systems-field text { fill: var(--ink-3); font-size: 11px; }
 .systems-labels { text-anchor: middle; }

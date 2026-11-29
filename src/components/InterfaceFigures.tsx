@@ -1,5 +1,5 @@
-import { useId, type ReactNode } from 'react'
-import { Drawing, During, Signal, UprightPanel, duration, type FigureProps } from './SkillDrawing'
+import { useId } from 'react'
+import { Drawing, During, duration, type FigureProps } from './SkillDrawing'
 
 export function InterfacesFigure(props: FigureProps) {
   // A filter change commits the control, visible rows and count together.
@@ -37,70 +37,47 @@ export function InterfacesFigure(props: FigureProps) {
   )
 }
 
-function Phone({ x, children }: { x: number; children: ReactNode }) {
-  return (
-    <UprightPanel x={x} y={42} width={122} height={148} radius={13}>
-      <rect x="5" y="5" width="112" height="137" rx="9" />
-      <path d="M49 12h24m-23 124h22" className="systems-fine" />
-      {children}
-    </UprightPanel>
-  )
-}
-
-function SettingsList() {
-  return (
-    <g>
-      <text x="14" y="40">Settings</text>
-      <path d="M14 48h94m-94 25h94m-94 25h94" className="systems-fine" />
-      {['Account', 'Appearance', 'Privacy'].map((name, index) => (
-        <g key={name} transform={`translate(0 ${index * 25})`}>
-          <text x="14" y="65" className="systems-code">{name}</text>
-          <path d="m99 57 4 4-4 4" />
-        </g>
-      ))}
-    </g>
-  )
-}
-
 export function MobileFigure(props: FigureProps) {
-  const screenClip = useId()
-  const navigation = 'M158 138h97'
+  const display = useId()
   return (
-    <Drawing {...props}>
-      <path d={navigation} className="systems-wire" /><path d="m248 132 7 6-7 6" className="systems-wire" />
-      <Signal path={navigation} start={0.16} end={0.30} />
-      <Phone x={20}>
-        <During start={0.14} end={0.42}><rect x="10" y="75" width="101" height="22" rx="3" className="systems-highlight" /></During>
-        <SettingsList />
-        <During start={0.12} end={0.32}>
-          <circle cx="99" cy="86" r="5" className="systems-check">
-            <animate attributeName="r" values="3;3;10;10" keyTimes="0;.12;.32;1" dur={duration} repeatCount="indefinite" />
-          </circle>
-        </During>
-      </Phone>
-
-      <Phone x={271}>
-        <defs><clipPath id={screenClip}><rect x="7" y="20" width="108" height="108" /></clipPath></defs>
-        <g clipPath={`url(#${screenClip})`}>
+    <Drawing {...props} stillAt={0.74}>
+      <g transform="matrix(1.11 .27 -.78 .82 223 25)">
+        <rect x="4" y="4" width="142" height="225" rx="18" className="systems-side" />
+        <rect width="142" height="225" rx="18" className="systems-face" />
+        <rect x="5" y="5" width="132" height="215" rx="14" />
+        <path d="M146 64v25m-146-22v14m0 7v14" />
+        <rect x="57" y="11" width="28" height="5" rx="2.5" className="systems-side" />
+        <defs><clipPath id={display}><rect x="7" y="22" width="128" height="196" rx="10" /></clipPath></defs>
+        <g clipPath={`url(#${display})`}>
+          <text x="16" y="55" className="systems-value">Settings</text>
+          <path d="M16 67h110" className="systems-fine" />
+          {['Account', 'Appearance', 'Privacy'].map((name, row) => (
+            <g key={name} transform={`translate(0 ${27 * row})`}>
+              <text x="16" y="89">{name}</text>
+              <path d="m117 80 5 5-5 5m-101 7h105" className="systems-fine" />
+            </g>
+          ))}
+          <During start={0.13} end={0.26}>
+            <circle cx="117" cy="112" r="4" className="systems-check">
+              <animate attributeName="r" values="3;3;10;10" keyTimes="0;.13;.26;1" dur={duration} repeatCount="indefinite" />
+            </circle>
+          </During>
+          <rect x="7" y="22" width="128" height="196" className="systems-scrim">
+            <animate attributeName="opacity" values="0;0;.10;.10;0;0" keyTimes="0;.21;.33;.82;.94;1" dur={duration} repeatCount="indefinite" />
+          </rect>
           <g>
-            <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-26 0;-26 0;0 0" keyTimes="0;.30;.39;.955;1" dur={duration} repeatCount="indefinite" />
-            <SettingsList />
-          </g>
-          <g>
-            <animateTransform attributeName="transform" type="translate" values="109 0;109 0;0 0;0 0;109 0" keyTimes="0;.30;.39;.955;1" dur={duration} repeatCount="indefinite" />
-            <rect x="7" y="20" width="109" height="108" className="systems-screen" />
-            <path d="m17 26-4 4 4 4" />
-            <text x="22" y="34" className="systems-code">Settings</text>
-            <text x="14" y="55">Appearance</text>
-            <path d="M14 62h94" className="systems-fine" />
-            <text x="14" y="79" className="systems-code">System</text>
-            <text x="14" y="99" className="systems-code">Light</text>
-            <text x="14" y="119" className="systems-code">Dark</text>
-            <path d="m93 74 3 4 8-8" className="systems-check" />
+            <animateTransform attributeName="transform" type="translate" values="0 142;0 142;0 0;0 0;0 142;0 142"
+              keyTimes="0;.21;.33;.82;.94;1" calcMode="spline" keySplines="0 0 1 1;.2 .8 .2 1;0 0 1 1;.5 0 .8 .3;0 0 1 1" dur={duration} repeatCount="indefinite" />
+            <path d="M7 227V99q0-16 16-16h96q16 0 16 16v128Z" className="systems-face" />
+            <path d="M60 91h22" />
+            <text x="17" y="115" className="systems-value">Appearance</text>
+            <path d="M17 125h107" className="systems-fine" />
+            <text x="17" y="146">System</text><text x="17" y="171">Light</text><text x="17" y="196">Dark</text>
+            <path d="m108 140 4 4 8-9" className="systems-check" />
           </g>
         </g>
-      </Phone>
-      <g className="systems-labels"><text x="83" y="252">List</text><text x="333" y="252">Detail</text></g>
+        <path d="M56 212h30" />
+      </g>
     </Drawing>
   )
 }

@@ -1,101 +1,84 @@
-import { Drawing, During, Signal, UprightPanel, Wire, type FigureProps } from './SkillDrawing'
-
-function ServerBlade({ y }: { y: number }) {
-  return (
-    <g transform={`translate(0 ${y})`}>
-      <path className="systems-face" d="m220 69 33-19 41 23-33 19Z" />
-      <path className="systems-side" d="m220 69 41 23 33-19v10l-33 19-41-23Z" />
-      <path d="M261 92v10m-32-23 12 6.7m30 4.3 11-6.3" />
-      <circle cx="247" cy="89" r="1.1" className="systems-ink" />
-    </g>
-  )
-}
+import { useId } from 'react'
+import { Drawing, During, duration, type FigureProps } from './SkillDrawing'
 
 export function ArchitectureFigure(props: FigureProps) {
+  const bodyClip = useId()
+  const folded = { start: 0.34, end: 0.70 }
   return (
-    <Drawing {...props}>
-      <Wire path="M82 128 150 166 165 158" start={0.02} end={0.16} reply={{ start: 0.8, end: 0.94 }} />
-      <Wire path="M165 158 257 106" start={0.16} end={0.31} reply={{ start: 0.65, end: 0.8 }} />
-      <Wire path="M257 106 355 161" start={0.31} end={0.46} reply={{ start: 0.5, end: 0.65 }} />
+    <Drawing {...props} stillAt={0.85}>
+      <g transform="matrix(1 .19 0 1 74 23)">
+        <rect x="4" y="-3" width="282" height="126" rx="7" className="systems-side" />
+        <rect width="282" height="126" rx="7" className="systems-face" />
+        <rect x="6" y="6" width="270" height="113" rx="3" />
+        <path d="M6 27h270M36 28v90" className="systems-fine" />
+        <path d="m17 15-4 3 4 3m9-6 4 3-4 3" />
+        <text x="42" y="21">profile.ts</text>
 
-      {/* An app window and its keyboard sit on the same plane as the wires. */}
-      <path className="systems-face" d="m12 112 25-14 79 44-25 14Z" />
-      <path className="systems-side" d="m12 112 79 44 25-14v4l-25 14-79-44Z" />
-      <path d="m31 113 57 32m-48-33 55 31" className="systems-fine" />
-      <g transform="matrix(1 .56 0 1 35 45)">
-        <rect x="3" y="-2" width="78" height="54" rx="3" className="systems-side" />
-        <rect width="78" height="54" rx="3" className="systems-face" />
-        <path d="M1 10h76M7 5h2m3 0h2m3 0h2" />
-        <path d="m28 24-8 6 8 6m18-12 8 6-8 6m-7-16-6 20" />
+        <g className="systems-code">
+          <text x="43" y="45">async function get(id: string) {'{'}</text>
+          <path d="m18 39 4 4 4-4" className="systems-check">
+            <animateTransform attributeName="transform" type="rotate" values="0 22 41;0 22 41;-90 22 41;-90 22 41;0 22 41;0 22 41"
+              keyTimes="0;.23;.34;.70;.81;1" dur={duration} repeatCount="indefinite" />
+          </path>
+          <defs><clipPath id={bodyClip}><rect x="40" y="48" width="226" height="47">
+            <animate attributeName="height" values="47;47;0;0;47;47" keyTimes="0;.23;.34;.70;.81;1" dur={duration} repeatCount="indefinite" />
+          </rect></clipPath></defs>
+          <g clipPath={`url(#${bodyClip})`}>
+            <text x="56" y="61">const user = await users.get(id)</text>
+            <text x="56" y="76">return toProfile(user)</text>
+            <text x="43" y="90">{'}'}</text>
+          </g>
+          <During {...folded}>
+            <text x="257" y="45">…{'}'}</text>
+          </During>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -46;0 -46;0 0;0 0"
+              keyTimes="0;.23;.34;.70;.81;1" dur={duration} repeatCount="indefinite" />
+            <text x="43" y="108">export {'{ get }'}</text>
+          </g>
+        </g>
       </g>
-
-      {/* Gateway die with input and output pins. */}
-      <g transform="translate(165 154)">
-        <path className="systems-side" d="m-34-1 35 20 34-19v7L1 27-34 7Z" />
-        <path className="systems-face" d="m-34-1 34-19L35 0 1 19Z" />
-        <path className="systems-fine" d="m-23 0 23-13L24 0 1 13Z" />
-        <path d="m-23 14-6 3m14 1-6 3m14 2-6 3m28-6 6 3m3-8 6 3" />
-        <text transform="matrix(.88 -.5 .88 .5 .5 0) rotate(-8)" textAnchor="middle" dominantBaseline="central">API</text>
-      </g>
-
-      <ServerBlade y={19} /><ServerBlade y={9} /><ServerBlade y={-1} />
-
-      {/* The rack's ground axes have slopes ±0.56. A horizontal circle in
-          the same parallel projection is an ellipse with ry = 0.56 × rx. */}
-      <g transform="translate(355 140)">
-        <path className="systems-side" d="M-34 0v37a34 19.04 0 0 0 68 0V0Z" />
-        <ellipse rx="34" ry="19.04" className="systems-face" />
-        <ellipse rx="23" ry="12.88" className="systems-fine" />
-        <path d="M-34 12a34 19.04 0 0 0 68 0M-34 25a34 19.04 0 0 0 68 0" />
-        <During start={0.45} end={0.53}><circle cx="17" cy="46" r="2" className="systems-light" /></During>
-      </g>
-      <g className="systems-labels">
-        <text x="51" y="172">App</text><text x="251" y="34">Service</text><text x="351" y="221">Database</text>
+      <path d="m74 149 282 53.58-53 40.42L21 189.42Z" className="systems-face" />
+      <path d="m21 189.42 282 53.58 53-40.42v4l-53 40.42-282-53.58Z" className="systems-side" />
+      <g transform="matrix(1 .19 -.92 .70 74 149)">
+        {[0, 1, 2].map(row => (
+          <g key={row} transform={`translate(${15 + row * 2} ${6 + row * 8})`}>
+            {Array.from({ length: 14 }, (_, key) => <rect key={key} x={18 * key} width="15" height="6" rx="1" className="systems-fine" />)}
+          </g>
+        ))}
+        <rect x="26" y="31" width="37" height="6" rx="1" className="systems-fine" />
+        <rect x="67" y="31" width="128" height="6" rx="1" className="systems-fine" />
+        <rect x="199" y="31" width="56" height="6" rx="1" className="systems-fine" />
+        <rect x="102" y="40" width="79" height="14" rx="2" />
       </g>
     </Drawing>
   )
 }
 
 export function AutomationFigure(props: FigureProps) {
-  const modelLink = 'M148 142 178 159 270 107'
-  const toolLink = 'M148 155 231 201 301 162'
   return (
-    <Drawing {...props}>
-      <Wire path={modelLink} start={0.02} end={0.15} reply={{ start: 0.18, end: 0.31 }} />
-      <Wire path={toolLink} start={0.33} end={0.45} reply={{ start: 0.49, end: 0.61 }} />
-      <Signal path={modelLink} start={0.64} end={0.76} />
-      <Signal path={modelLink} reverse start={0.8} end={0.91} />
+    <Drawing {...props} stillAt={0.85}>
+      <g transform="matrix(1 .13 -.16 .94 63 24)">
+        <path d="M4 4h263l37 35v159H4Z" className="systems-side" />
+        <path d="M0 0h267l33 33v161H0Z" className="systems-face" />
+        <path d="M267 0v33h33" className="systems-side" />
+        <path d="M21 49h255m-255 72h255" className="systems-fine" />
+        <text x="21" y="30">Booking request</text>
+        <text x="21" y="77" className="systems-quote"><tspan textLength="50" lengthAdjust="spacingAndGlyphs">Move</tspan> my booking</text>
+        <text x="21" y="104" className="systems-quote">to <tspan x="49" textLength="61" lengthAdjust="spacingAndGlyphs">Friday</tspan>.</text>
 
-      <UprightPanel x={17} y={54} width={132} height={103}>
-        <path d="M1 17h130M9 8h2m6 0h2m6 0h2" />
-        <text x="10" y="41">Doors open?</text>
-        <During start={0.33} end={0.91}>
-          <text x="10" y="66" className="systems-code">lookup(event)</text>
-        </During>
-        <During start={0.92} end={0.995}>
-          <rect x="9" y="54" width="92" height="28" rx="4" className="systems-side" />
-          <text x="16" y="73">At 19:00.</text>
-        </During>
-      </UprightPanel>
+        <path d="M22 83q23 1 48-1" pathLength="1" strokeDasharray="1" className="systems-check">
+          <animate attributeName="stroke-dashoffset" values="1;1;0;0;1;1" keyTimes="0;.13;.27;.89;.97;1" dur={duration} repeatCount="indefinite" />
+        </path>
+        <path d="M49 110q32 1 62-1" pathLength="1" strokeDasharray="1" className="systems-check">
+          <animate attributeName="stroke-dashoffset" values="1;1;0;0;1;1" keyTimes="0;.34;.48;.89;.97;1" dur={duration} repeatCount="indefinite" />
+        </path>
 
-      <g transform="translate(273 82)">
-        <path d="m-49 0 44-25 52 29-44 25Z" className="systems-face" />
-        <path d="m-49 0 52 29L47 4v10L3 39-49 10Z" className="systems-side" />
-        <g transform="matrix(.86 .48 -.86 .48 -3 -11)">
-          <rect width="34" height="30" rx="3" />
-          <path d="M7 7h20v16H7Zm4-13v5m8-5v5m8-5v5M-5 11h5m-5 8h5m34-8h5m-5 8h5" />
+        <g className="systems-field">
+          <text x="21" y="146">Intent</text><text x="158" y="146">Day</text>
         </g>
-      </g>
-
-      <UprightPanel x={263} y={131} width={129} height={55} radius={4}>
-        <text x="9" y="20" className="systems-code">lookup(event)</text>
-        <path d="M1 27h127" />
-        <During start={0.46} end={0.995}>
-          <text x="9" y="45">doors: 19:00</text>
-        </During>
-      </UprightPanel>
-      <g className="systems-labels">
-        <text x="78" y="237">App</text><text x="278" y="39">Model</text><text x="330" y="255">Search tool</text>
+        <During start={0.28} end={0.96}><text x="21" y="173" className="systems-value">Reschedule</text></During>
+        <During start={0.49} end={0.96}><text x="158" y="173" className="systems-value">Friday</text></During>
       </g>
     </Drawing>
   )

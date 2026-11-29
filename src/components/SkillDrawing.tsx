@@ -5,7 +5,7 @@ export type FigureProps = { play: boolean; label: string }
 const period = 6
 export const duration = `${period}s`
 
-export function Drawing({ play, label, children }: FigureProps & { children: ReactNode }) {
+export function Drawing({ play, label, stillAt = 0.95, children }: FigureProps & { stillAt?: number; children: ReactNode }) {
   const ref = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export function Drawing({ play, label, children }: FigureProps & { children: Rea
 
     function update() {
       if (!svg) return
-      if (motion.matches) svg.setCurrentTime(period * 0.95)
+      if (motion.matches) svg.setCurrentTime(period * stillAt)
       if (play && visible && !scrubbing && !motion.matches && !document.hidden) svg.unpauseAnimations()
       else svg.pauseAnimations()
     }
@@ -54,32 +54,12 @@ export function Drawing({ play, label, children }: FigureProps & { children: Rea
       motion.removeEventListener('change', update)
       document.removeEventListener('visibilitychange', update)
     }
-  }, [play])
+  }, [play, stillAt])
 
   return (
     <svg ref={ref} viewBox="0 10 420 255" className="systems-drawing" role="img" aria-label={label}>
       {children}
     </svg>
-  )
-}
-
-type PanelProps = {
-  x: number
-  y: number
-  width: number
-  height: number
-  radius?: number
-  children: ReactNode
-}
-
-// Upright faces share a projection and recede along the same depth axis.
-export function UprightPanel({ x, y, width, height, radius = 5, children }: PanelProps) {
-  return (
-    <g transform={`matrix(1 .36 0 1 ${x} ${y})`}>
-      <rect x="4" y="-4" width={width} height={height} rx={radius} className="systems-side" />
-      <rect width={width} height={height} rx={radius} className="systems-face" />
-      {children}
-    </g>
   )
 }
 
@@ -91,27 +71,6 @@ export function During({ start, end, outside = false, children }: Timing & { out
       <animate attributeName="opacity" values={outside ? '1;0;1;1' : '0;1;0;0'}
         keyTimes={`0;${start};${end};1`} calcMode="discrete" dur={duration} repeatCount="indefinite" />
       {children}
-    </g>
-  )
-}
-
-export function Signal({ path, start, end, reverse = false }: Timing & { path: string; reverse?: boolean }) {
-  return (
-    <During start={start} end={end}>
-      <path d={path} pathLength="1" className="systems-signal" strokeDasharray="0.1 1.2">
-        <animate attributeName="stroke-dashoffset" values={reverse ? '-1;-1;.1;.1' : '.1;.1;-1;-1'}
-          keyTimes={`0;${start};${end};1`} dur={duration} repeatCount="indefinite" />
-      </path>
-    </During>
-  )
-}
-
-export function Wire({ path, start, end, reply }: Timing & { path: string; reply?: Timing }) {
-  return (
-    <g>
-      <path d={path} className="systems-wire" />
-      <Signal path={path} start={start} end={end} />
-      {reply && <Signal path={path} {...reply} reverse />}
     </g>
   )
 }

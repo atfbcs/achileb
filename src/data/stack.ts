@@ -81,31 +81,31 @@ export const skillAreas: SkillArea[] = [
   },
   {
     id: 'architecture', name: 'Languages & architecture', Figure: ArchitectureFigure,
-    figureLabel: 'A request passes from the app through the API and service to the database. The result returns through the service and API to the app.',
+    figureLabel: 'A code editor on a laptop folds a TypeScript function and expands it to show the service lookup.',
     description: 'I write the code on both sides of an API. I decide where services belong, what data they own and how the pieces talk to each other.',
     tools: ['TypeScript', 'Rust', 'Python', 'SQL', 'Swift', 'Kotlin'],
   },
   {
     id: 'backend', name: 'Backend & data', Figure: BackendFigure,
-    figureLabel: 'An indexed lookup for event 42 locates the matching table row and returns its name.',
+    figureLabel: 'A new record appears in the event log and the row count increases from two to three.',
     description: 'I design APIs and the data behind them. I tune queries and indexes, cache frequent reads and use event streams to move work between services.',
     tools: ['Node.js', 'FastAPI', 'PostgreSQL', 'Drizzle ORM', 'Redis', 'Apache Kafka'],
   },
   {
     id: 'cloud', name: 'Cloud & self-hosting', Figure: CloudFigure,
-    figureLabel: 'On a cache miss, the edge fetches a file from the origin and forwards the response to the browser.',
+    figureLabel: 'A rackmount server with spinning intake fans and activity lights on its drive bays.',
     description: 'I run services on my own servers and at the edge. I define infrastructure in code, automate rollouts and use traces to find where a request slows down.',
     tools: ['Cloudflare', 'AWS', 'Kubernetes', 'Terraform', 'Argo CD', 'OpenTelemetry'],
   },
   {
     id: 'mobile', name: 'Mobile apps', Figure: MobileFigure,
-    figureLabel: 'Tapping Appearance in the settings list slides the detail screen into view. Going back reveals the same list.',
+    figureLabel: 'On one phone, tapping Appearance opens a settings sheet over the list and dismissing it returns to Settings.',
     description: 'I build iOS and Android apps, from the way screens fit together to what happens offline. I keep navigation predictable and save local state so people can pick up where they left off.',
     tools: ['SwiftUI', 'Jetpack Compose', 'React Native', 'Expo', 'Capacitor', 'SQLite'],
   },
   {
     id: 'payments', name: 'Payments & subscriptions', Figure: PaymentsFigure,
-    figureLabel: 'The payment provider sends a signed event. The backend verifies it, checks for a duplicate and updates the account entitlement.',
+    figureLabel: 'A thermal printer feeds out a receipt for a paid monthly subscription.',
     description: 'I connect a payment to the right account and keep access in sync when a purchase renews, expires or gets refunded.',
     tools: ['Stripe', 'RevenueCat', 'StoreKit 2', 'Google Play Billing'],
     toolNotes: {
@@ -117,7 +117,7 @@ export const skillAreas: SkillArea[] = [
   },
   {
     id: 'automation', name: 'AI & automation', Figure: AutomationFigure,
-    figureLabel: 'An app sends a question to a model, executes the requested lookup, returns the tool result and receives an answer.',
+    figureLabel: 'A booking request is annotated as the assistant extracts the rescheduling intent and the requested day.',
     description: 'I build assistants that search relevant records and request tools. My application validates each request, runs the function and sends the result back to the model.',
     tools: ['Cloudflare AI Gateway', 'OpenAI API', 'vLLM', 'pgvector', 'LangGraph', 'Temporal'],
   },

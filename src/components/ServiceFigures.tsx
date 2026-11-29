@@ -1,107 +1,115 @@
-import { Drawing, During, UprightPanel, Wire, duration, type FigureProps } from './SkillDrawing'
+import { useId } from 'react'
+import { Drawing, During, duration, type FigureProps } from './SkillDrawing'
 
 export function BackendFigure(props: FigureProps) {
+  const rowClip = useId()
   return (
-    <Drawing {...props}>
-      <Wire path="M112 151 148 171 180 153" start={0.04} end={0.18} reply={{ start: 0.74, end: 0.88 }} />
-      <path d="m180 153 2-36 22-13m-24 49 45 25 16-9" className="systems-wire" />
-      <Wire path="m180 153 45-25" start={0.18} end={0.29} reply={{ start: 0.63, end: 0.74 }} />
-      <Wire path="m225 128 31 17.5 22-12.5" start={0.29} end={0.43} reply={{ start: 0.49, end: 0.63 }} />
-      <UprightPanel x={13} y={52} width={118} height={107}>
-        <path d="M1 15h116M9 8h2m6 0h2m6 0h2" />
-        <g className="systems-code">
-          <text x="9" y="35">SELECT name</text><text x="9" y="51">FROM events</text><text x="9" y="67">WHERE id = 42</text>
+    <Drawing {...props} stillAt={0.8}>
+      <g transform="matrix(1 .16 -.17 .94 59 30)">
+        <rect x="4" y="4" width="327" height="167" rx="7" className="systems-side" />
+        <rect width="327" height="167" rx="7" className="systems-face" />
+        <ellipse cx="24" cy="16" rx="8" ry="3" />
+        <path d="M16 16v9a8 3 0 0 0 16 0v-9m-16 4a8 3 0 0 0 16 0" />
+        <text x="43" y="25" className="systems-value">event_log</text>
+        <path d="M1 38h325m-325 25h325m-325 25h325m-325 25h325m-325 25h325M66 39v98m107-98v98" className="systems-fine" />
+        <g className="systems-field"><text x="15" y="55">id</text><text x="79" y="55">time</text><text x="187" y="55">action</text></g>
+        <text x="15" y="81">104</text><text x="79" y="81">09:41:02</text><text x="187" y="81">created</text>
+        <text x="15" y="106">105</text><text x="79" y="106">09:41:18</text><text x="187" y="106">edited</text>
+        <defs>
+          <clipPath id={rowClip}>
+            <rect x="1" y="114" height="23" width="0">
+              <animate attributeName="width" values="0;0;325;325;0;0" keyTimes="0;.23;.42;.94;.98;1" dur={duration} repeatCount="indefinite" />
+            </rect>
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${rowClip})`}>
+          <rect x="1" y="114" width="325" height="23" className="systems-highlight" />
+          <text x="15" y="131">106</text><text x="79" y="131">09:42:06</text><text x="187" y="131">published</text>
         </g>
-        <path d="M9 77h98" className="systems-fine" />
-        <During start={0.88} end={0.995}><text x="9" y="96">→ Atlas</text></During>
-      </UprightPanel>
-      {[[180,153],[204,104],[225,128],[241,169]].map(([x,y]) => (
-        <path key={x} transform={`translate(${x} ${y})`} d="m-8 0 8-4.5L8 0 0 4.5Z" className="systems-face" />
-      ))}
-      <UprightPanel x={277} y={72} width={119} height={99} radius={4}>
-        <During start={0.43} end={0.995}><rect x="1" y="50" width="117" height="23" className="systems-highlight" /></During>
-        <path d="M1 25h117m-117 24h117m-117 25h117M38 1v97" className="systems-fine" />
-        <text x="10" y="17">id</text><text x="48" y="17">name</text>
-        <text x="10" y="42">17</text><text x="48" y="42">Nova</text>
-        <text x="10" y="66">42</text><text x="48" y="66">Atlas</text>
-        <text x="10" y="91">68</text><text x="48" y="91">Muse</text>
-      </UprightPanel>
-      <g className="systems-labels">
-        <text x="70" y="226">Query</text><text x="205" y="205">Index</text><text x="337" y="239">Table row</text>
+        <g className="systems-field">
+          <During start={0.42} end={0.98} outside><text x="15" y="157">2 rows</text></During>
+          <During start={0.42} end={0.98}><text x="15" y="157">3 rows</text></During>
+          <During start={0.42} end={0.98}><text x="311" y="157" textAnchor="end">1 row inserted</text></During>
+        </g>
       </g>
     </Drawing>
+  )
+}
+
+function IntakeFan({ x }: { x: number }) {
+  return (
+    <g transform={`translate(${x} 51)`}>
+      <circle r="37" /><circle r="33" className="systems-fine" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur={duration} repeatCount="indefinite" />
+        {Array.from({ length: 7 }, (_, blade) => (
+          <path key={blade} transform={`rotate(${blade * 360 / 7})`}
+            d="M-4-9Q-21-15-18-26Q-11-32-1-31Q-6-21 3-9Z" className="systems-side" />
+        ))}
+      </g>
+      <circle r="9" className="systems-face" /><circle r="3" className="systems-fine" />
+      <path d="M-26-26-7-7m14 14 19 19m-52 0L-7 7m14-14 19-19" className="systems-fine" />
+    </g>
   )
 }
 
 export function CloudFigure(props: FigureProps) {
   return (
     <Drawing {...props}>
-      <Wire path="M100 151 149 179 205 147" start={0.04} end={0.21} reply={{ start: 0.70, end: 0.87 }} />
-      <Wire path="M206 149 262 181 351 131" start={0.26} end={0.43} reply={{ start: 0.48, end: 0.65 }} />
-      <g transform="matrix(1 .4 0 1 18 67)">
-        <rect x="4" y="-3" width="101" height="83" rx="5" className="systems-side" />
-        <rect width="101" height="83" rx="5" className="systems-face" />
-        <path d="M1 17h99M9 8h2m6 0h2m6 0h2" />
-        <text x="10" y="41">/logo.svg</text>
-        <During start={0.87} end={0.995}><text x="10" y="66">200 OK</text></During>
-      </g>
-      <g transform="translate(206 120)">
-        <circle r="32" className="systems-face" /><ellipse rx="15" ry="32" />
-        <path d="M-31 0h62m-55-20q24 12 48 0m-48 40q24-12 48 0" className="systems-fine" />
-        <During start={0.21} end={0.65}>
-          <rect x="-23" y="39" width="46" height="21" rx="4" className="systems-face" />
-          <text x="0" y="54" textAnchor="middle" className="systems-code">MISS</text>
-        </During>
-      </g>
-      <g transform="translate(350 48)">
-        <path className="systems-side" d="M-43 20 6 48l38-22v79l-38 22-49-28Z" />
-        <path className="systems-face" d="m-43 20 38-22 49 28L6 48Z" />
-        <path d="M6 48v79m12-85v59m7-63v59m7-63v59" className="systems-fine" />
-        {[0, 22, 44].map(y => (
-          <g key={y} transform={`translate(0 ${y})`}>
-            <path d="m-38 32 37 21v13l-37-21Z" className="systems-face" />
-            <path d="m-32 40 15 8.5" />
-            <circle cx="-8" cy="55" r="1.5" className="systems-ink" />
+      <g transform="matrix(1 .17 0 1 35 75)">
+        <path d="M0 0 62-51h281L281 0Z" className="systems-face" />
+        <path d="m281 0 62-51v102l-62 51Z" className="systems-side" />
+        <path d="M0 0h281v102H0Z" className="systems-face" />
+        <path d="M10 1v100M271 1v100" className="systems-fine" />
+        {[5, 276].map(x => <g key={x}><circle cx={x} cy="11" r="2" /><circle cx={x} cy="91" r="2" /></g>)}
+        <g className="systems-fine">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map(i => <path key={i} d={`M${49 + 9 * i} -11l26-21m79 21 26-21`} />)}
+          {[0, 1, 2, 3, 4].map(i => <path key={i} d={`M297 ${15 + i * 8}l30-25`} />)}
+        </g>
+        <IntakeFan x={54} /><IntakeFan x={135} />
+        {[0, 1, 2].map(bay => (
+          <g key={bay} transform={`translate(183 ${15 + 25 * bay})`}>
+            <rect width="77" height="20" rx="3" className="systems-side" />
+            <path d="M8 6h40v7H8Z" className="systems-face" />
+            <circle cx="66" cy="10" r="2" className="systems-light">
+              <animate attributeName="opacity" values=".25;.25;1;.35;1;.25;.25" keyTimes="0;.16;.20;.25;.33;.39;1"
+                begin={`${bay * 0.36}s`} dur={duration} repeatCount="indefinite" />
+            </circle>
           </g>
         ))}
-        <During start={0.43} end={0.50}><circle cx="-8" cy="77" r="2.1" className="systems-light" /></During>
-      </g>
-      <g className="systems-labels">
-        <text x="69" y="217">Browser</text><text x="206" y="211">Edge cache</text><text x="350" y="207">Origin</text>
       </g>
     </Drawing>
   )
 }
 
 export function PaymentsFigure(props: FigureProps) {
+  const paperSlot = useId()
+  const tornEdge = 'l6 3 6-3'.repeat(15)
   return (
-    <Drawing {...props}>
-      <Wire path="m85 133 66 38 47-27" start={0.04} end={0.32} />
-      <Wire path="m215 145 48 28 68-39" start={0.54} end={0.73} />
-      <UprightPanel x={18} y={66} width={117} height={73} radius={7}>
-        <rect x="12" y="16" width="22" height="16" rx="3" />
-        <path d="M12 24h22m-14-8v16m7-16v16M13 49h12m6 0h12m6 0h12m6 0h12m-66 10h32" className="systems-fine" />
-        <path d="M89 17q6 4 0 9m4-12q10 7 0 15m4-19q14 10 0 23" />
-      </UprightPanel>
-      <UprightPanel x={162} y={82} width={91} height={67} radius={4}>
-        <path d="M1 18h89" className="systems-fine" />
-        <g className="systems-code"><text x="8" y="13">Event</text><text x="8" y="38">Signed</text><text x="8" y="56">New ID</text></g>
-        <During start={0.36} end={0.995}><path d="m66 33 4 4 8-9" className="systems-check" /></During>
-        <During start={0.48} end={0.995}><path d="m66 51 4 4 8-9" className="systems-check" /></During>
-      </UprightPanel>
-      <g transform="translate(341 110)">
-        <g>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -17;0 -17;0 0"
-            keyTimes="0;.73;.81;.96;1" dur={duration} repeatCount="indefinite" />
-          <path d="M-21 24v-52a20 17 0 0 1 40 0V3h-6v-30a14 11 0 0 0-28 0v51Z" className="systems-face" />
+    <Drawing {...props} stillAt={0.8}>
+      <g transform="matrix(1 .15 0 1 46 25)">
+        <path d="M0 129 57 88h273l-57 41Z" className="systems-face" />
+        <path d="m273 129 57-41v56l-57 41Z" className="systems-side" />
+        <path d="M0 129h273v56H0Z" className="systems-face" />
+        <path d="M1 139h271m13 6 32-23m-32 30 32-23m-32 30 32-23" className="systems-fine" />
+        <rect x="20" y="153" width="22" height="9" rx="4.5" />
+        <circle cx="53" cy="157.5" r="2" className="systems-light" />
+        <path d="M54 116 66 107h196l-12 9Z" className="systems-side" />
+        <path d="M61 113h190" />
+        <defs><clipPath id={paperSlot}><rect x="62" y="-6" width="192" height="119" /></clipPath></defs>
+        <g clipPath={`url(#${paperSlot})`}>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 102;0 102;0 69;0 69;0 38;0 38;0 0;0 0;0 -12;0 -12"
+              keyTimes="0;.05;.22;.26;.4;.45;.63;.87;.97;1" dur={duration} repeatCount="indefinite" />
+            <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.90;.98;1" dur={duration} repeatCount="indefinite" />
+            <path d={`M66 113V4${tornEdge}v109Z`} className="systems-face" />
+            <text x="80" y="29" className="systems-value">Receipt</text>
+            <path d="M79 39h153m-153 39h153" className="systems-fine" strokeDasharray="2 3" />
+            <text x="80" y="62">Monthly plan</text><text x="234" y="62" textAnchor="end">€18.00</text>
+            <path d="m81 92 4 4 8-9" className="systems-check" />
+            <text x="100" y="97">Paid</text>
+          </g>
         </g>
-        <path d="m-39-2 20-11 56 20-19 12Z" className="systems-face" />
-        <path d="m-39-2 57 21 19-12v44L18 64l-57-21Z" className="systems-side" />
-        <path d="M18 19v45" />
-        <During start={0.81} end={0.96}><path d="m-22 25 7 9 14-13" className="systems-check" /></During>
-      </g>
-      <g className="systems-labels">
-        <text x="75" y="205">Stripe</text><text x="207" y="212">Verify event</text><text x="341" y="207">Access</text>
       </g>
     </Drawing>
   )
