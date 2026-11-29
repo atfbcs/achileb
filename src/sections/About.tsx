@@ -69,7 +69,7 @@ export default function About() {
   }
 
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-card py-16 md:py-24">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden border-t border-rail bg-card py-16 md:py-24">
       <BrandStripes className="pointer-events-none mask-[linear-gradient(to_bottom,black_0%,black_60%,transparent_100%)]" />
       <div id="studies" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 md:px-8">
         <p className="font-mono text-xs tracking-wide text-ink-2">About me</p>
