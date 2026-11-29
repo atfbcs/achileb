@@ -25,4 +25,5 @@
   stroke: none;
   font: 500 12px var(--font-mono);
 }
+.systems-drawing .systems-code, .systems-drawing .systems-code text { font-size: 11px; }
 .systems-labels { text-anchor: middle; }

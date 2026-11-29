@@ -17,7 +17,7 @@ export function Drawing({ play, label, children }: FigureProps & { children: Rea
 
     function update() {
       if (!svg) return
-      if (motion.matches) svg.setCurrentTime(period * 0.52)
+      if (motion.matches) svg.setCurrentTime(period * 0.95)
       if (play && visible && !scrubbing && !motion.matches && !document.hidden) svg.unpauseAnimations()
       else svg.pauseAnimations()
     }
@@ -63,15 +63,35 @@ export function Drawing({ play, label, children }: FigureProps & { children: Rea
   )
 }
 
-/* The orange segment follows its wire during its allotted part of the loop. */
-export function Wire({ path, start, end, returning = false }: { path: string; start: number; end: number; returning?: boolean }) {
+type Timing = { start: number; end: number }
+
+export function During({ start, end, outside = false, children }: Timing & { outside?: boolean; children: ReactNode }) {
   return (
-    <g>
-      <path d={path} className={returning ? 'systems-return' : 'systems-wire'} />
-      <path d={path} pathLength="1" className="systems-signal" strokeDasharray="0.075 1.1" strokeDashoffset="0.075">
-        <animate attributeName="stroke-dashoffset" values="0.075;0.075;-1;-1"
+    <g opacity={outside ? 1 : 0}>
+      <animate attributeName="opacity" values={outside ? '1;0;1;1' : '0;1;0;0'}
+        keyTimes={`0;${start};${end};1`} calcMode="discrete" dur={duration} repeatCount="indefinite" />
+      {children}
+    </g>
+  )
+}
+
+export function Signal({ path, start, end, reverse = false }: Timing & { path: string; reverse?: boolean }) {
+  return (
+    <During start={start} end={end}>
+      <path d={path} pathLength="1" className="systems-signal" strokeDasharray="0.1 1.2">
+        <animate attributeName="stroke-dashoffset" values={reverse ? '-1;-1;.1;.1' : '.1;.1;-1;-1'}
           keyTimes={`0;${start};${end};1`} dur={duration} repeatCount="indefinite" />
       </path>
+    </During>
+  )
+}
+
+export function Wire({ path, start, end, reply }: Timing & { path: string; reply?: Timing }) {
+  return (
+    <g>
+      <path d={path} className="systems-wire" />
+      <Signal path={path} start={start} end={end} />
+      {reply && <Signal path={path} {...reply} reverse />}
     </g>
   )
 }

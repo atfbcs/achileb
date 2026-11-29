@@ -2,9 +2,9 @@ import TechnologyMark from '@/components/TechnologyMark'
 import type { Technology } from '@/data/stack'
 
 const technologies: Technology[] = [
-  'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Radix UI', 'TanStack Query',
-  'Python', 'Node.js', 'PostgreSQL', 'Supabase', 'Docker Compose', 'Cloudflare Workers',
-  'Swift', 'Kotlin', 'Capacitor', 'Stripe', 'RevenueCat', 'Motion', 'Lottie', 'Vercel',
+  'React', 'TypeScript', 'Next.js', 'React Aria', 'XState', 'TanStack Query',
+  'Python', 'Node.js', 'PostgreSQL', 'FastAPI', 'Kubernetes', 'Cloudflare',
+  'Swift', 'Kotlin', 'Capacitor', 'Stripe', 'RevenueCat', 'Motion', 'Rive', 'Vercel',
 ]
 
 export default function Marquee() {
