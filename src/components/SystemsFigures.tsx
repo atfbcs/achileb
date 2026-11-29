@@ -1,4 +1,4 @@
-import { Drawing, During, Signal, Wire, type FigureProps } from './SkillDrawing'
+import { Drawing, During, Signal, UprightPanel, Wire, type FigureProps } from './SkillDrawing'
 
 function ServerBlade({ y }: { y: number }) {
   return (
@@ -35,7 +35,7 @@ export function ArchitectureFigure(props: FigureProps) {
         <path className="systems-face" d="m-34-1 34-19L35 0 1 19Z" />
         <path className="systems-fine" d="m-23 0 23-13L24 0 1 13Z" />
         <path d="m-23 14-6 3m14 1-6 3m14 2-6 3m28-6 6 3m3-8 6 3" />
-        <text transform="matrix(.88 -.5 .6 .64 0 3)" textAnchor="middle">API</text>
+        <text transform="matrix(.88 -.5 .88 .5 .5 0) rotate(-8)" textAnchor="middle" dominantBaseline="central">API</text>
       </g>
 
       <ServerBlade y={19} /><ServerBlade y={9} /><ServerBlade y={-1} />
@@ -66,9 +66,7 @@ export function AutomationFigure(props: FigureProps) {
       <Signal path={modelLink} start={0.64} end={0.76} />
       <Signal path={modelLink} reverse start={0.8} end={0.91} />
 
-      <g transform="matrix(1 .37 0 1 17 54)">
-        <rect x="4" y="-3" width="132" height="103" rx="5" className="systems-side" />
-        <rect width="132" height="103" rx="5" className="systems-face" />
+      <UprightPanel x={17} y={54} width={132} height={103}>
         <path d="M1 17h130M9 8h2m6 0h2m6 0h2" />
         <text x="10" y="41">Doors open?</text>
         <During start={0.33} end={0.91}>
@@ -78,9 +76,9 @@ export function AutomationFigure(props: FigureProps) {
           <rect x="9" y="54" width="92" height="28" rx="4" className="systems-side" />
           <text x="16" y="73">At 19:00.</text>
         </During>
-      </g>
+      </UprightPanel>
 
-      <g transform="translate(273 94)">
+      <g transform="translate(273 82)">
         <path d="m-49 0 44-25 52 29-44 25Z" className="systems-face" />
         <path d="m-49 0 52 29L47 4v10L3 39-49 10Z" className="systems-side" />
         <g transform="matrix(.86 .48 -.86 .48 -3 -11)">
@@ -89,17 +87,15 @@ export function AutomationFigure(props: FigureProps) {
         </g>
       </g>
 
-      <g transform="matrix(.88 -.34 0 1 267 171)">
-        <rect x="3" y="-2" width="129" height="55" rx="4" className="systems-side" />
-        <rect width="129" height="55" rx="4" className="systems-face" />
+      <UprightPanel x={263} y={131} width={129} height={55} radius={4}>
         <text x="9" y="20" className="systems-code">lookup(event)</text>
         <path d="M1 27h127" />
         <During start={0.46} end={0.995}>
           <text x="9" y="45">doors: 19:00</text>
         </During>
-      </g>
+      </UprightPanel>
       <g className="systems-labels">
-        <text x="78" y="237">App</text><text x="278" y="49">Model</text><text x="328" y="245">Search tool</text>
+        <text x="78" y="237">App</text><text x="278" y="39">Model</text><text x="330" y="255">Search tool</text>
       </g>
     </Drawing>
   )

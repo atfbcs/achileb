@@ -4,19 +4,19 @@ import { InterfacesFigure, MobileFigure, GraphicsFigure } from '@/components/Int
 import { BackendFigure, CloudFigure, PaymentsFigure } from '@/components/ServiceFigures'
 import { ArchitectureFigure, AutomationFigure } from '@/components/SystemsFigures'
 import {
-  SiApachekafka, SiArgo, SiCapacitor, SiClickhouse, SiD3, SiFastapi,
+  SiApachekafka, SiArgo, SiCapacitor, SiD3, SiDrizzle, SiExpo, SiFastapi,
   SiGoogleplay, SiJetpackcompose, SiKotlin, SiKubernetes, SiLanggraph, SiOpenai,
-  SiOpentelemetry, SiReactquery, SiRedis, SiRive, SiRust, SiSwift, SiTemporal,
-  SiTerraform, SiWebgpu, SiXstate,
+  SiOpentelemetry, SiReactquery, SiRedis, SiRive, SiRust, SiSqlite, SiStorybook,
+  SiSwift, SiTailwindcss, SiTemporal, SiTerraform, SiWebgpu,
 } from 'react-icons/si'
-import { FiCamera, FiDatabase, FiNavigation } from 'react-icons/fi'
+import { FiDatabase } from 'react-icons/fi'
 
 const marks = {
   React: 'react.svg',
   TypeScript: 'typescript.svg',
   'Next.js': 'nextjs.svg',
-  'React Aria': 'react-aria.svg',
-  XState: SiXstate,
+  'Tailwind CSS': SiTailwindcss,
+  Storybook: SiStorybook,
   'TanStack Query': SiReactquery,
   Rust: SiRust,
   Python: 'python.svg',
@@ -27,8 +27,7 @@ const marks = {
   PostgreSQL: 'postgresql.png',
   FastAPI: SiFastapi,
   Redis: SiRedis,
-  PostGIS: 'postgis.png',
-  ClickHouse: SiClickhouse,
+  'Drizzle ORM': SiDrizzle,
   'Apache Kafka': SiApachekafka,
   AWS: 'aws.png',
   Cloudflare: 'cloudflare.svg',
@@ -40,9 +39,9 @@ const marks = {
   Capacitor: SiCapacitor,
   SwiftUI: 'swiftui.png',
   'Jetpack Compose': SiJetpackcompose,
-  CameraX: FiCamera,
-  'Core Location': FiNavigation,
-  'Core ML': 'core-ml.png',
+  'React Native': 'react.svg',
+  Expo: SiExpo,
+  SQLite: SiSqlite,
   Stripe: 'stripe.svg',
   RevenueCat: 'revenuecat.svg',
   'StoreKit 2': 'storekit.png',
@@ -56,8 +55,8 @@ const marks = {
   Motion: 'motion.svg',
   D3: SiD3,
   WebGPU: SiWebgpu,
-  Metal: 'metal.png',
-  Skia: 'skia.png',
+  PixiJS: 'pixijs.svg',
+  Spline: 'spline.png',
   Rive: SiRive,
 } satisfies Record<string, string | IconType>
 
@@ -78,7 +77,7 @@ export const skillAreas: SkillArea[] = [
     id: 'interfaces', name: 'Interfaces', Figure: InterfacesFigure,
     figureLabel: 'Turning on an availability filter hides the booked room and updates the result count.',
     description: 'I build interfaces that stay quick as the data changes, from keyboard controls to the loading state on a slow connection.',
-    tools: ['React', 'TypeScript', 'Next.js', 'React Aria', 'XState', 'TanStack Query'],
+    tools: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Storybook', 'TanStack Query'],
   },
   {
     id: 'architecture', name: 'Languages & architecture', Figure: ArchitectureFigure,
@@ -89,8 +88,8 @@ export const skillAreas: SkillArea[] = [
   {
     id: 'backend', name: 'Backend & data', Figure: BackendFigure,
     figureLabel: 'An indexed lookup for event 42 locates the matching table row and returns its name.',
-    description: 'I design the schema and API around the questions an app needs to answer. I tune indexes for lookups and keep analytical workloads separate from transactional writes.',
-    tools: ['PostgreSQL', 'PostGIS', 'FastAPI', 'Redis', 'Apache Kafka', 'ClickHouse'],
+    description: 'I design APIs and the data behind them. I tune queries and indexes, cache frequent reads and use event streams to move work between services.',
+    tools: ['Node.js', 'FastAPI', 'PostgreSQL', 'Drizzle ORM', 'Redis', 'Apache Kafka'],
   },
   {
     id: 'cloud', name: 'Cloud & self-hosting', Figure: CloudFigure,
@@ -100,9 +99,9 @@ export const skillAreas: SkillArea[] = [
   },
   {
     id: 'mobile', name: 'Mobile apps', Figure: MobileFigure,
-    figureLabel: 'A phone decodes a ticket, sends its ID to the check-in API and shows admission only after the server confirms it.',
-    description: 'I build native screens and connect them to the camera, location services and on-device processing. I handle permissions, interruptions and the trip from a tap to a confirmed result.',
-    tools: ['SwiftUI', 'Jetpack Compose', 'Capacitor', 'CameraX', 'Core Location', 'Core ML'],
+    figureLabel: 'Tapping Appearance in the settings list slides the detail screen into view. Going back reveals the same list.',
+    description: 'I build iOS and Android apps, from the way screens fit together to what happens offline. I keep navigation predictable and save local state so people can pick up where they left off.',
+    tools: ['SwiftUI', 'Jetpack Compose', 'React Native', 'Expo', 'Capacitor', 'SQLite'],
   },
   {
     id: 'payments', name: 'Payments & subscriptions', Figure: PaymentsFigure,
@@ -126,7 +125,7 @@ export const skillAreas: SkillArea[] = [
     id: 'graphics', name: 'Graphics & motion', Figure: GraphicsFigure,
     figureLabel: 'An object follows a Bézier path in sync with the keyframe timeline.',
     description: 'I work from vector paths to GPU shaders. I build interactive graphics and tune the timing of transitions so motion stays smooth as the scene changes.',
-    tools: ['WebGPU', 'Metal', 'Skia', 'Rive', 'D3', 'Motion'],
+    tools: ['WebGPU', 'PixiJS', 'Spline', 'Rive', 'D3', 'Motion'],
   },
 ]
 

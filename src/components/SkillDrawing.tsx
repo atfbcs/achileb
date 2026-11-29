@@ -63,6 +63,26 @@ export function Drawing({ play, label, children }: FigureProps & { children: Rea
   )
 }
 
+type PanelProps = {
+  x: number
+  y: number
+  width: number
+  height: number
+  radius?: number
+  children: ReactNode
+}
+
+// Upright faces share a projection and recede along the same depth axis.
+export function UprightPanel({ x, y, width, height, radius = 5, children }: PanelProps) {
+  return (
+    <g transform={`matrix(1 .36 0 1 ${x} ${y})`}>
+      <rect x="4" y="-4" width={width} height={height} rx={radius} className="systems-side" />
+      <rect width={width} height={height} rx={radius} className="systems-face" />
+      {children}
+    </g>
+  )
+}
+
 type Timing = { start: number; end: number }
 
 export function During({ start, end, outside = false, children }: Timing & { outside?: boolean; children: ReactNode }) {

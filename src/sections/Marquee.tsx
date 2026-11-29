@@ -2,7 +2,7 @@ import TechnologyMark from '@/components/TechnologyMark'
 import type { Technology } from '@/data/stack'
 
 const technologies: Technology[] = [
-  'React', 'TypeScript', 'Next.js', 'React Aria', 'XState', 'TanStack Query',
+  'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Storybook', 'TanStack Query',
   'Python', 'Node.js', 'PostgreSQL', 'FastAPI', 'Kubernetes', 'Cloudflare',
   'Swift', 'Kotlin', 'Capacitor', 'Stripe', 'RevenueCat', 'Motion', 'Rive', 'Vercel',
 ]

@@ -1,4 +1,4 @@
-import { Drawing, During, Wire, duration, type FigureProps } from './SkillDrawing'
+import { Drawing, During, UprightPanel, Wire, duration, type FigureProps } from './SkillDrawing'
 
 export function BackendFigure(props: FigureProps) {
   return (
@@ -7,31 +7,27 @@ export function BackendFigure(props: FigureProps) {
       <path d="m180 153 2-36 22-13m-24 49 45 25 16-9" className="systems-wire" />
       <Wire path="m180 153 45-25" start={0.18} end={0.29} reply={{ start: 0.63, end: 0.74 }} />
       <Wire path="m225 128 31 17.5 22-12.5" start={0.29} end={0.43} reply={{ start: 0.49, end: 0.63 }} />
-      <g transform="matrix(1 .35 0 1 13 52)">
-        <rect x="4" y="-3" width="118" height="107" rx="5" className="systems-side" />
-        <rect width="118" height="107" rx="5" className="systems-face" />
+      <UprightPanel x={13} y={52} width={118} height={107}>
         <path d="M1 15h116M9 8h2m6 0h2m6 0h2" />
         <g className="systems-code">
           <text x="9" y="35">SELECT name</text><text x="9" y="51">FROM events</text><text x="9" y="67">WHERE id = 42</text>
         </g>
         <path d="M9 77h98" className="systems-fine" />
         <During start={0.88} end={0.995}><text x="9" y="96">→ Atlas</text></During>
-      </g>
+      </UprightPanel>
       {[[180,153],[204,104],[225,128],[241,169]].map(([x,y]) => (
         <path key={x} transform={`translate(${x} ${y})`} d="m-8 0 8-4.5L8 0 0 4.5Z" className="systems-face" />
       ))}
-      <g transform="matrix(.96 -.34 0 1 277 76)">
-        <rect x="4" y="-2" width="119" height="99" rx="4" className="systems-side" />
-        <rect width="119" height="99" rx="4" className="systems-face" />
-        <During start={0.43} end={0.995}><rect x="1" y="50" width="117" height="23" className="systems-scan-band" /></During>
+      <UprightPanel x={277} y={72} width={119} height={99} radius={4}>
+        <During start={0.43} end={0.995}><rect x="1" y="50" width="117" height="23" className="systems-highlight" /></During>
         <path d="M1 25h117m-117 24h117m-117 25h117M38 1v97" className="systems-fine" />
         <text x="10" y="17">id</text><text x="48" y="17">name</text>
         <text x="10" y="42">17</text><text x="48" y="42">Nova</text>
         <text x="10" y="66">42</text><text x="48" y="66">Atlas</text>
         <text x="10" y="91">68</text><text x="48" y="91">Muse</text>
-      </g>
+      </UprightPanel>
       <g className="systems-labels">
-        <text x="70" y="226">Query</text><text x="205" y="205">Index</text><text x="336" y="196">Table row</text>
+        <text x="70" y="226">Query</text><text x="205" y="205">Index</text><text x="337" y="239">Table row</text>
       </g>
     </Drawing>
   )
@@ -82,21 +78,17 @@ export function PaymentsFigure(props: FigureProps) {
     <Drawing {...props}>
       <Wire path="m85 133 66 38 47-27" start={0.04} end={0.32} />
       <Wire path="m215 145 48 28 68-39" start={0.54} end={0.73} />
-      <g transform="matrix(1 .37 -.26 .88 38 67)">
-        <rect x="4" y="4" width="117" height="73" rx="7" className="systems-side" />
-        <rect width="117" height="73" rx="7" className="systems-face" />
+      <UprightPanel x={18} y={66} width={117} height={73} radius={7}>
         <rect x="12" y="16" width="22" height="16" rx="3" />
         <path d="M12 24h22m-14-8v16m7-16v16M13 49h12m6 0h12m6 0h12m6 0h12m-66 10h32" className="systems-fine" />
         <path d="M89 17q6 4 0 9m4-12q10 7 0 15m4-19q14 10 0 23" />
-      </g>
-      <g transform="matrix(.92 -.32 0 1 163 106)">
-        <rect x="3" y="-2" width="91" height="67" rx="4" className="systems-side" />
-        <rect width="91" height="67" rx="4" className="systems-face" />
+      </UprightPanel>
+      <UprightPanel x={162} y={82} width={91} height={67} radius={4}>
         <path d="M1 18h89" className="systems-fine" />
         <g className="systems-code"><text x="8" y="13">Event</text><text x="8" y="38">Signed</text><text x="8" y="56">New ID</text></g>
         <During start={0.36} end={0.995}><path d="m66 33 4 4 8-9" className="systems-check" /></During>
         <During start={0.48} end={0.995}><path d="m66 51 4 4 8-9" className="systems-check" /></During>
-      </g>
+      </UprightPanel>
       <g transform="translate(341 110)">
         <g>
           <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -17;0 -17;0 0"
@@ -109,7 +101,7 @@ export function PaymentsFigure(props: FigureProps) {
         <During start={0.81} end={0.96}><path d="m-22 25 7 9 14-13" className="systems-check" /></During>
       </g>
       <g className="systems-labels">
-        <text x="75" y="205">Stripe</text><text x="205" y="201">Verify event</text><text x="341" y="207">Access</text>
+        <text x="75" y="205">Stripe</text><text x="207" y="212">Verify event</text><text x="341" y="207">Access</text>
       </g>
     </Drawing>
   )
