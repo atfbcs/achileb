@@ -95,8 +95,8 @@
 @media (min-width: 48rem) {
   .skills-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skills-list {
+    align-self: start;
     grid-template-columns: 1fr;
-    grid-auto-rows: minmax(3.25rem, 1fr);
     padding: 1.5rem 2.25rem 1.5rem 0;
     gap: 0.15rem;
   }
